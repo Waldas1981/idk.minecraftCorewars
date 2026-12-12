@@ -7,7 +7,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import com.mojang.blaze3d.platform.InputConstants;
 
 public final class CoreWarsClient implements ClientModInitializer {
@@ -15,7 +15,7 @@ public final class CoreWarsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        KeyMapping.Category category = KeyMapping.Category.register(ResourceLocation.fromNamespaceAndPath("corewars", "controls"));
+        KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("corewars", "controls"));
         openMenu = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.corewars.open_menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {

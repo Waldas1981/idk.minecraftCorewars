@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,8 +26,8 @@ import net.minecraft.server.level.ServerLevel;
 
 public final class CoreWarsMod implements ModInitializer {
     public static final String MOD_ID = "corewars";
-    public static final ResourceKey<Item> VOID_REAPER_KEY = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MOD_ID, "void_reaper"));
-    public static final ResourceKey<Item> CORE_BREAKER_KEY = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MOD_ID, "core_breaker"));
+    public static final ResourceKey<Item> VOID_REAPER_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "void_reaper"));
+    public static final ResourceKey<Item> CORE_BREAKER_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "core_breaker"));
     public static final Item VOID_REAPER = registerItem(VOID_REAPER_KEY);
     public static final Item CORE_BREAKER = registerItem(CORE_BREAKER_KEY);
 
