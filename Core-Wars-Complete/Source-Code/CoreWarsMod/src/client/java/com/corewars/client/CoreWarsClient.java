@@ -20,7 +20,7 @@ public final class CoreWarsClient implements ClientModInitializer {
             "key.corewars.open_menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
-                if (client.player != null && client.screen == null) client.setScreen(new CoreWarsScreen());
+                if (client.player != null && client.gui.screen() == null) client.gui.setScreen(new CoreWarsScreen());
             }
         });
     }
@@ -29,6 +29,6 @@ public final class CoreWarsClient implements ClientModInitializer {
         Minecraft client = Minecraft.getInstance();
         LocalPlayer player = client.player;
         if (player != null && player.connection != null) player.connection.sendCommand("corewars " + input);
-        else if (player != null) player.displayClientMessage(Component.literal("No server connection."), false);
+        else if (player != null) player.sendSystemMessage(Component.literal("No server connection."));
     }
 }

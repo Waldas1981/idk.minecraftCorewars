@@ -1,6 +1,6 @@
 package com.corewars.client;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
@@ -33,16 +33,13 @@ public final class CoreWarsScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.fill(0, 0, width, height, 0x99081320);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(graphics, mouseX, mouseY, delta);
         int center = width / 2;
-        graphics.fill(center - 124, height / 2 - 112, center + 124, height / 2 + 92, 0xFF111C2C);
         graphics.fill(center - 124, height / 2 - 112, center + 124, height / 2 - 109, 0xFF35D1DA);
         graphics.fill(center - 124, height / 2 + 88, center + 124, height / 2 + 92, 0xFF35D1DA);
-        graphics.drawCenteredString(font, Component.literal("CORE WARS"), center, height / 2 - 99, 0xFF7DF4F2);
-        graphics.drawCenteredString(font, Component.literal("BUILD · DEFEND · RAID"), center, height / 2 - 84, 0xFFB4C6D8);
-        super.render(graphics, mouseX, mouseY, partialTick);
+        graphics.centeredText(font, Component.literal("CORE WARS"), center, height / 2 - 99, 0xFF7DF4F2);
+        graphics.centeredText(font, Component.literal("BUILD · DEFEND · RAID"), center, height / 2 - 84, 0xFFB4C6D8);
     }
 
     @Override public boolean isPauseScreen() { return false; }
