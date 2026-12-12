@@ -1,6 +1,6 @@
 # Core Wars Fabric Mod source (26.3)
 
-This is a new **source implementation** for a Java 25 / Minecraft Java 26.3 Fabric mod. It includes two registry-backed item IDs with original art/model resources, a K-key client screen, and host-side `/corewars` Brigadier commands. This is **not a built or verified JAR**: no Java compiler/Gradle distribution or Minecraft runtime is installed in the coding environment, and the source has not been compiled or launched.
+This is a new **source implementation** for a Java 25 / Minecraft Java 26.3 Fabric mod. It includes two registry-backed item IDs with original art/model resources, a K-key client screen, and host-side `/corewars` Brigadier commands. This is **not yet a verified JAR**: the coding sandbox has no system Java/Gradle installation or Minecraft runtime. The GitHub Actions workflow attempts the 26.3 Gradle build.
 
 ## Current implementation
 
