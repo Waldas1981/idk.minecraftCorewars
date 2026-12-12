@@ -1,28 +1,31 @@
-# Core Wars — 26.3 preview source
+# Core Wars — Minecraft Java 26.3 preview
 
-This repository contains an early, incomplete Minecraft Java 26.3 project. It now has a vanilla datapack prototype, a generated Java-26.3-format world-save package, and a **Fabric mod source scaffold** with two registered custom item IDs, artwork, a K-key screen, and host-side `/corewars` commands.
+This repository has a **compiled Fabric mod milestone**, a datapack prototype, and a Java 26.3 world-save package. This is still a preview, not the full feature-complete game originally requested.
 
-## Releases and packages
+## GitHub release downloads
 
-- GitHub prerelease: https://github.com/Waldas1981/idk.minecraftCorewars/releases/tag/v0.2.0-preview.1
-- World ZIP: `Core-Wars-World-26.3.zip`
-- Full source/project ZIP: `Core-Wars-Complete.zip`
-- Datapack ZIP: `Core-Wars-Data-Pack.zip`
+[Core Wars 0.2 Preview Release](https://github.com/Waldas1981/idk.minecraftCorewars/releases/tag/v0.2.0-preview.1)
 
-The world uses the 26.3 split save layout and enables the datapack. The world generator creates normal terrain when first opened; the arena is built using `/function corewars:arena` and is not prebuilt as saved chunks.
+- `corewars-0.1.0.jar` — compiled Fabric mod for Minecraft 26.3.
+- `corewars-0.1.0-sources.jar` — mod source JAR.
+- `Core-Wars-World-26.3.zip` — Java 26.3 save with the datapack enabled.
+- `Core-Wars-Data-Pack.zip` — standalone datapack.
+- `Core-Wars-Complete.zip` — source and project package.
 
-## Fabric mod source
+## Mod installation
 
-`Core-Wars-Complete/Source-Code/CoreWarsMod/` contains Gradle/Fabric source, custom item textures/models, and the in-game UI. It targets Minecraft 26.3 / Java 25 / Fabric. **It has not been compiled and no JAR is included.** This environment has no installed system Java/Gradle runtime and no Minecraft client. See the mod README for build commands and exact dependencies. Host and joining clients must all install the same Fabric mod and Fabric API; the vanilla datapack alone cannot provide client UI or custom registered items.
+Use Minecraft Java 26.3 with Fabric Loader 0.20.1 or compatible and Fabric API 0.166.2+26.3. Put `corewars-0.1.0.jar` and Fabric API into `.minecraft/mods` on the host **and each joining player's client**. The mod adds client-side UI and custom registered items, so vanilla clients cannot render/run those features. A LAN/integrated host remains authoritative; no dedicated server is required.
 
-Current source-only features: K-key menu; `/corewars help`, team selection, start/stop, shop, item buys, match status, and team-checked core-health commands; two registered items, Void Reaper and Core Breaker, with original textures and attack callbacks; server scoreboard coin balances and purchases. Core health damage still uses a custom command, and match state is in-memory. These are not the requested fully featured game.
+Press **K** in-world for the mod menu. Commands: `/corewars help`, `/corewars team red|blue`, `/corewars start`, `/corewars stop`, `/corewars shop`, `/corewars buy void_reaper`, `/corewars buy core_breaker`, `/corewars stats`, and `/corewars core red|blue <damage>`. `/corewars start/stop` are host/admin commands. The two registered items have original pixel textures/models and attack callbacks; the Reaper lifesteals, and Core Breaker adds melee damage. Coins use scoreboard persistence and purchase charging is server-side.
 
-## Datapack prototype
+The mod JAR was built successfully in GitHub Actions with JDK 25, Gradle 9.6.0 and Fabric Loom 1.17.21. **It has not been launched in Minecraft or multiplayer-tested.** The mod's core health damage is still command-driven, and the timer/core match state is in-memory.
 
-Copy `Core-Wars-Complete/Data-Pack` into a Java 26.3 world's `datapacks` folder and `/reload`. It can build a bounded arena, set teams, run a preparation/timer state, and expose function-command controls. The function-built arena overwrites blocks x/z -32..32 at y=63..72 without rollback—use a cleared test world. Read `Core-Wars-Complete/Data-Pack` and the world README before use.
+## World and datapack
 
-## Validation and gaps
+The world save follows the Java 26.3 split-save layout based on a vanilla 26.3 fixture: 26.3 `level.dat`, matching backup, split metadata, dimension storage directories, player folders, icon, and enabled datapack. NBT structure and ZIP archives were statically checked; **the world has not been opened in Minecraft**. New chunks generate normally when Minecraft opens it. Run `/function corewars:arena` to build the bounded starter arena; it is not prebuilt into chunk data. Read the included world README and back up before use.
 
-NBT files were parsed against a vanilla-26.3 save-layout fixture, required datapack references checked, image dimensions checked, Java source syntax parsed, resource JSON parsed, and ZIP integrity checked. **Neither world nor mod has been opened/built in Minecraft; no game-side or multiplayer testing has been done.** Therefore no guarantee of bug-free loading is claimed.
+The datapack-only mode has function commands under `/function corewars:…`. If using the mod, use the `/corewars …` commands and K menu instead. Mod installation is required on all clients for the UI and custom item registry.
 
-Still outstanding: compiled/tested mod JAR, robust entity-based core combat, persistent full match state/statistics, complete progression/economy, large functional item roster, classes/abilities, bosses/events, black market, recipes, traps, bounties, replay, finished lobby/training build, resource pack/SFX, performance profiling, and acceptance tests. The world is not the complete world originally requested.
+## What is incomplete
+
+The UI is a starter menu, the shop has two real mod items, and only basic team/match/core commands exist. The full roster, physical destructible cores, broad custom-item catalogue, eight complete classes, abilities, bosses, secret crafting, rotating black market, random events, structures/traps, progression, bounties, replays, complete lobby/training build, custom sounds/animations, and full acceptance testing remain outstanding. Do not treat this preview as the finished game or as verified bug-free.
