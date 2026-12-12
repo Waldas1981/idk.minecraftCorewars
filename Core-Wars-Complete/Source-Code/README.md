@@ -1,12 +1,7 @@
-# Source and world build
+# Source and build status
 
-The datapack `.mcfunction`/JSON files and `create_world.py` are source for the current prototype. Rebuild the supplied Java 26.3 world with:
+- `CoreWarsMod/` contains the Fabric 26.3 mod source scaffold: custom registry items/art, a K-key client menu, and host-side commands. See its README. It is source only; no compiled JAR exists yet and it has not been compiled or run.
+- `.mcfunction`/JSON files under `../Data-Pack/` are the vanilla datapack source.
+- `create_world.py` and `World-Template-26.3/` reproduce the generated Java 26.3 save folder. See `requirements.txt` for its Python build dependencies.
 
-```sh
-python -m pip install -r requirements.txt
-python create_world.py
-```
-
-This reads the bundled vanilla 26.3 save-layout fixture under `World-Template-26.3`, changes the world to a normal Overworld seed and Core Wars settings, installs the datapack, then creates the world icon. The fixture license and asset attribution are included. The script doesn't run Minecraft and cannot certify a clean game launch.
-
-No Java client mod source, Gradle project, loader dependencies or compiled mod JAR exists yet.
+The code environment has no system Java or Gradle runtime and cannot currently produce/test the required mod JAR. Minecraft launch and multiplayer validation are also not done.

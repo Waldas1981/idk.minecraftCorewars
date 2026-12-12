@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "corewars",
+  "version": "${version}",
+  "name": "Core Wars",
+  "description": "Core Wars items, command-driven host match control, and the K-key in-world menu.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.corewars.CoreWarsMod"],
+    "client": ["com.corewars.client.CoreWarsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
