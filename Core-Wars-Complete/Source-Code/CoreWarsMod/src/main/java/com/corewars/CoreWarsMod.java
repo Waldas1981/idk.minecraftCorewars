@@ -3,7 +3,6 @@ package com.corewars;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.fabric.api.itemgroup.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -15,7 +14,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ScoreHolder;
+import net.minecraft.world.scores.ScoreAccess;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.server.MinecraftServer;
@@ -39,11 +41,6 @@ public final class CoreWarsMod implements ModInitializer {
     public void onInitialize() {
         registerCommands();
         registerCombat();
-        ResourceKey<CreativeModeTab> toolsTab = ResourceKey.create(Registries.CREATIVE_MODE_TAB, ResourceLocation.withDefaultNamespace("tools_and_utilities"));
-        CreativeModeTabEvents.modifyOutputEvent(toolsTab).register(entries -> {
-            entries.accept(VOID_REAPER);
-            entries.accept(CORE_BREAKER);
-        });
         ServerTickEvents.END_SERVER_TICK.register(MATCH::tick);
         ServerLifecycleEvents.SERVER_STARTED.register(CoreWarsMod::initializeEconomy);
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> initializePlayer(server, handler.getPlayer()));
@@ -69,21 +66,28 @@ public final class CoreWarsMod implements ModInitializer {
         player.sendSystemMessage(Component.literal("§6Core Wars wallet ready. Starting balance: 100 coins."));
     }
 
-    private static int runConsole(MinecraftServer server, String command) {
-        try { return server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command); }
-        catch (Exception ignored) { return 0; }
+    private static void runConsole(MinecraftServer server, String command) {
+        try { server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command); }
+        catch (Exception ignored) { }
     }
 
     private static int purchase(net.minecraft.commands.CommandSourceStack source, Item item, String itemName, int cost) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         String name = player.getScoreboardName();
         if (!name.matches("[A-Za-z0-9_]{1,16}")) return 0;
-        int deducted = runConsole(source.getServer(), "execute if score " + name + " cw_coins matches " + cost + ".. run scoreboard players remove " + name + " cw_coins " + cost);
-        if (deducted < 1) {
-            player.sendSystemMessage(Component.literal("§cNot enough coins. Required: " + cost + ". Check /scoreboard players get @s cw_coins."));
+        Scoreboard scoreboard = source.getServer().getScoreboard();
+        Objective coins = scoreboard.getObjective("cw_coins");
+        if (coins == null) {
+            player.sendSystemMessage(Component.literal("§cCore Wars economy is not initialized."));
             return 0;
         }
-        player.getInventory().placeItemBackInInventory(new net.minecraft.world.item.ItemStack(item));
+        ScoreAccess balance = scoreboard.getOrCreatePlayerScore((ScoreHolder) player, coins);
+        if (balance.get() < cost) {
+            player.sendSystemMessage(Component.literal("§cNot enough coins. Required: " + cost + ". Your balance: " + balance.get() + "."));
+            return 0;
+        }
+        balance.set(balance.get() - cost);
+        player.getInventory().add(new net.minecraft.world.item.ItemStack(item));
         player.sendSystemMessage(Component.literal("§aPurchased " + itemName + " for " + cost + " coins."));
         return 1;
     }
@@ -108,15 +112,16 @@ public final class CoreWarsMod implements ModInitializer {
         AttackEntityCallback.EVENT.register((player, world, hand, target, hit) -> {
             if (!(player instanceof ServerPlayer) || world.isClientSide()) return InteractionResult.PASS;
             ServerPlayer serverPlayer = (ServerPlayer) player;
-            Item held = player.getItemInHand(hand).getItem();
+            net.minecraft.world.item.ItemStack weaponStack = player.getItemInHand(hand);
+            Item held = weaponStack.getItem();
             if (held != VOID_REAPER && held != CORE_BREAKER) return InteractionResult.PASS;
-            if (player.getCooldowns().isOnCooldown(held)) return InteractionResult.SUCCESS;
+            if (player.getCooldowns().isOnCooldown(weaponStack)) return InteractionResult.SUCCESS;
 
             float bonus = held == VOID_REAPER ? 5.0F : 3.0F;
             boolean landed = target.hurtServer((ServerLevel) world, serverPlayer.damageSources().playerAttack(player), bonus);
             if (landed) {
                 if (held == VOID_REAPER) player.heal(1.5F);
-                player.getCooldowns().addCooldown(held, held == VOID_REAPER ? 12 : 8);
+                player.getCooldowns().addCooldown(weaponStack, held == VOID_REAPER ? 12 : 8);
                 serverPlayer.sendSystemMessage(Component.literal(held == VOID_REAPER
                     ? "§5Void Reaper §7drains the target and restores a heart."
                     : "§bCore Breaker §7strikes for bonus damage."));
@@ -132,11 +137,11 @@ public final class CoreWarsMod implements ModInitializer {
                 ctx.getSource().sendSystemMessage(Component.literal("§bCore Wars§r: /corewars team red|blue, start, stop, shop, buy <void_reaper|core_breaker>, stats, core <red|blue> <damage>"));
                 return 1;
             }));
-            root.then(Commands.literal("start").requires(src -> src.hasPermission(2)).executes(ctx -> {
+            root.then(Commands.literal("start").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
                 MATCH.start(ctx.getSource().getServer());
                 return 1;
             }));
-            root.then(Commands.literal("stop").requires(src -> src.hasPermission(2)).executes(ctx -> {
+            root.then(Commands.literal("stop").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
                 MATCH.stop(ctx.getSource().getServer(), "Match stopped by host.");
                 return 1;
             }));
