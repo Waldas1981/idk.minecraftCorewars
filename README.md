@@ -28,7 +28,7 @@ Datapack execution is on the world's authoritative game/server side. Friends joi
 - `Core-Wars-Complete/Config/`: current prototype constants.
 - `Core-Wars-Complete/Asset-Credits/`: asset provenance; no external assets included.
 
-A generated Java 26.3 save folder and separate world ZIP now exist, with datapack enabled in the save metadata. The world has not been opened in Minecraft and its arena terrain is created on demand by a function; no prebuilt lobby/training world is included. There is still no compiled mod JAR, separate resource pack ZIP with assets, or full project feature completion. Eight starter class-loadout functions are included as simple vanilla effect/item kits, not the requested deep progression/active-skill class system. The current arena function is intentionally destructive in its footprint and has no reset function. Use a clean world.
+A Java 26.3 save folder and separate world ZIP now exist. The save uses the 26.3 split metadata layout based on a vanilla-26.3-authored fixture, with `level.dat`, split world data, dimension storage folders, player folders, an icon, and the enabled datapack. It has not been opened in Minecraft; arena terrain is created on demand by a function, and there is no prebuilt lobby/training world. There is still no compiled mod JAR, separate resource pack ZIP with assets, or full project feature completion. Eight starter class-loadout functions are included as simple vanilla effect/item kits, not the requested deep progression/active-skill class system. The current arena function is intentionally destructive in its footprint and has no reset function. Use a clean world.
 
 ## Not implemented / not acceptance-tested
 
