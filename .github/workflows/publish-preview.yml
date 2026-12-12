@@ -1,0 +1,35 @@
+name: Publish Core Wars preview assets
+
+on:
+  push:
+    branches:
+      - arena/ac02bee7-idk-minecraftcorewars
+    paths:
+      - 'Core-Wars-World-26.3.zip'
+      - 'Core-Wars-Data-Pack.zip'
+      - 'Core-Wars-Complete.zip'
+      - '.github/workflows/publish-preview.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  attach-release-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release branch
+        uses: actions/checkout@v4
+      - name: Attach packaged world and source archives to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v0.2.0-preview.1
+        run: |
+          set -euo pipefail
+          test -s Core-Wars-World-26.3.zip
+          test -s Core-Wars-Data-Pack.zip
+          test -s Core-Wars-Complete.zip
+          gh release upload "$TAG" \
+            Core-Wars-World-26.3.zip \
+            Core-Wars-Data-Pack.zip \
+            Core-Wars-Complete.zip \
+            --clobber
