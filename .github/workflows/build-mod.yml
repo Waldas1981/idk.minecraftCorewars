@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
@@ -24,7 +24,17 @@ jobs:
         with:
           gradle-version: '9.6.0'
       - name: Build mod JAR
-        run: gradle -p Core-Wars-Complete/Source-Code/CoreWarsMod build --no-daemon
+        shell: bash
+        run: |
+          set +e
+          gradle -p Core-Wars-Complete/Source-Code/CoreWarsMod build --no-daemon --stacktrace > build.log 2>&1
+          result=$?
+          tail -n 100 build.log
+          if [ "$result" -ne 0 ]; then
+            summary=$(grep -E '(^e: |error:|Could not|Plugin \[|What went wrong|Execution failed|cannot find symbol|symbol:|location:|FAILED)' build.log | tail -n 18 | tr '\n' ' ' | cut -c1-1800)
+            echo "::error title=Gradle build diagnostics::$summary"
+            exit "$result"
+          fi
       - name: Attach mod JAR to preview release
         env:
           GH_TOKEN: ${{ github.token }}
