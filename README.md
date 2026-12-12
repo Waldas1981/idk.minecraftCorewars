@@ -6,7 +6,7 @@ This repository contains a **partially playable, host-authoritative vanilla data
 
 1. Back up the world. Use Minecraft Java **26.3**.
 2. Copy `Core-Wars-Complete/Data-Pack` into the world's `datapacks` folder (folder name may be `corewars`) and run `/reload`.
-3. Run `/function corewars:help` in chat for the command list.
+3. Because the prototype exposes function commands directly, the host must have command permission/cheats enabled; players using the clickable shop/classes need permission to run those commands too. Run `/function corewars:help` in chat for the command list.
 4. Each player runs `/function corewars:join` once. Assign exactly one player to each side, e.g. `/team join cw_red Alice` and `/team join cw_blue Bob`.
 5. Run `/function corewars:arena` in a **cleared test area**. This overwrites x/z -32..32 at y=63..72, changes world spawn and does not provide rollback/restoration.
 6. Start `/function corewars:start`. Players are teleported to their symmetric bases, set to Adventure, and get 60 seconds protected preparation followed by a 10-minute round.
@@ -28,7 +28,7 @@ Datapack execution is on the world's authoritative game/server side. Friends joi
 - `Core-Wars-Complete/Config/`: current prototype constants.
 - `Core-Wars-Complete/Asset-Credits/`: asset provenance; no external assets included.
 
-No compiled mod JAR, ready-to-open world ZIP, separate resource pack ZIP with assets, or full project feature completion exists. The current arena function is intentionally destructive in its footprint and has no reset function. Use a clean world.
+No compiled mod JAR, ready-to-open world ZIP, separate resource pack ZIP with assets, or full project feature completion exists. Eight starter class-loadout functions are included as simple vanilla effect/item kits, not the requested deep progression/active-skill class system. The current arena function is intentionally destructive in its footprint and has no reset function. Use a clean world.
 
 ## Not implemented / not acceptance-tested
 
